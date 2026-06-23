@@ -274,6 +274,13 @@ footer{background:var(--blue-900);color:rgba(255,255,255,.75);padding:64px 0 28p
 .md-cart-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;background:var(--blue-600);color:#fff;font-weight:700;font-family:'Sora';padding:14px;border-radius:13px;transition:background .2s}
 .md-cart-btn:hover{background:var(--blue-700)}
 
+/* ---------- MOBILE BOTTOM TAB BAR ---------- */
+.tabbar{display:none;position:fixed;bottom:0;left:0;right:0;z-index:130;background:rgba(255,255,255,.96);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom));grid-template-columns:repeat(4,1fr)}
+.tab{display:flex;flex-direction:column;align-items:center;gap:4px;padding:7px 4px;border-radius:12px;color:var(--slate);font-size:.7rem;font-weight:600;font-family:'Sora';position:relative;transition:color .2s}
+.tab svg{width:23px;height:23px;stroke-width:2}
+.tab.active{color:var(--blue-600)}
+.tab .tab-badge{position:absolute;top:2px;right:50%;transform:translateX(18px);min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:var(--amber);color:#3a2700;font-size:.64rem;font-weight:800;display:grid;place-items:center}
+
 /* ---------- RESPONSIVE ---------- */
 @media(max-width:1024px){
   .hero-inner{grid-template-columns:1fr;gap:54px}
@@ -287,7 +294,9 @@ footer{background:var(--blue-900);color:rgba(255,255,255,.75);padding:64px 0 28p
 }
 @media(max-width:860px){
   .nav-links,.search-mini{display:none}
-  .menu-toggle{display:grid}
+  .menu-toggle{display:none}
+  .tabbar{display:grid}
+  body{padding-bottom:74px}
   .listing-wrap{grid-template-columns:1fr}
   .filters{position:static;display:none}
   .filters.open{display:block}
@@ -300,28 +309,41 @@ footer{background:var(--blue-900);color:rgba(255,255,255,.75);padding:64px 0 28p
 }
 @media(max-width:600px){
   .wrap{padding:0 18px}
-  .prod-grid,.prod-grid.list{grid-template-columns:repeat(2,1fr)}
+  .hero-inner{padding:48px 0 56px;gap:38px}
+  .hero-visual{max-width:340px}
+  .fb3{position:static;transform:none;margin:18px auto 0;width:fit-content;max-width:100%}
+  .fb1{top:-8px;left:0} .fb2{top:64px;right:0}
+  .prod-grid,.prod-grid.list{grid-template-columns:repeat(2,1fr);gap:14px}
+  .cat-grid{grid-template-columns:repeat(2,1fr);gap:14px}
   .hero-stats{gap:22px}
   .trust-inner{gap:14px}
   .trust-item{min-width:46%}
   .foot-grid{grid-template-columns:1fr}
-  .card .thumb{height:150px;font-size:3rem}
+  .card .thumb{height:130px;font-size:3rem}
+  .card .body{padding:13px;gap:6px}
+  .card h4{font-size:.95rem}
+  .price-now{font-size:1.05rem}
+  .price-old{font-size:.75rem}
+  .card .foot{padding-top:6px}
+  .cat-card{padding:18px 16px}
+  .cat-card .ci{width:46px;height:46px;font-size:1.4rem;margin-bottom:10px}
+  .cat-card h4{font-size:.95rem}
   .cart-row{grid-template-columns:64px 1fr;gap:12px}
   .cart-row .cimg{width:64px;height:64px;font-size:1.8rem}
   .cart-row .cprice{grid-column:2;text-align:left}
   .cart-row .cart-qty{grid-column:2}
   .feat-list{grid-template-columns:1fr}
   .sec-head{align-items:flex-start}
-  .hp3d-stage{height:340px}
-  .float-badge{font-size:.78rem;padding:10px 13px}
-  .fb1{left:-6px} .fb2{right:-6px}
+  .hp3d-stage{height:300px}
+  .float-badge{font-size:.74rem;padding:9px 11px}
+  .fb1{left:-4px;top:4px} .fb2{right:-4px}
 }
 @media(max-width:420px){
-  .prod-grid,.prod-grid.list,.cat-grid{grid-template-columns:1fr}
   .hero-cta{flex-direction:column}
   .hero-cta .btn{width:100%}
   .nav{gap:12px}
   .hero h1{font-size:2.1rem}
+  .card .thumb{height:120px}
 }
 </style>
 </head>
@@ -381,6 +403,27 @@ footer{background:var(--blue-900);color:rgba(255,255,255,.75);padding:64px 0 28p
     </button>
   </div>
 </aside>
+
+<!-- MOBILE BOTTOM TAB BAR -->
+<nav class="tabbar" id="tabbar" aria-label="Primary">
+  <button class="tab active" data-tab="home" onclick="go('home')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9.5 12 3l9 6.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+    Home
+  </button>
+  <button class="tab" data-tab="listing" onclick="go('listing')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    Shop
+  </button>
+  <button class="tab" data-tab="cart" onclick="go('cart')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+    <span class="tab-badge" id="tabCartCount" style="display:none">0</span>
+    Cart
+  </button>
+  <button class="tab" data-tab="menu" onclick="openMenu()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+    More
+  </button>
+</nav>
 
 <!-- ============ HOME ============ -->
 <main id="page-home">
@@ -640,6 +683,9 @@ function go(page){
   ['home','listing','detail','cart'].forEach(p=>document.getElementById('page-'+p).classList.add('hidden'));
   document.getElementById('page-'+page).classList.remove('hidden');
   document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===page));
+  // bottom tab active state (detail maps to shop)
+  const tabPage=page==='detail'?'listing':page;
+  document.querySelectorAll('.tab[data-tab]').forEach(t=>t.classList.toggle('active',t.dataset.tab===tabPage));
   document.getElementById('filterPanel')?.classList.remove('open');
   window.scrollTo({top:0,behavior:'instant'});
   if(page==='cart')renderCart();
@@ -752,6 +798,7 @@ function updateCount(){
   const n=cart.reduce((s,i)=>s+i.qty,0);
   document.getElementById('cartCount').textContent=n;
   const mc=document.getElementById('mCartCount');if(mc)mc.textContent=n;
+  const tb=document.getElementById('tabCartCount');if(tb){tb.textContent=n;tb.style.display=n>0?'grid':'none';}
 }
 function changeQty(idx,d){
   cart[idx].qty+=d;
