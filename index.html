@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voltify — Premium Tech & Gadgets, Lagos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root{
+  --blue-900:#0a1f44;
+  --blue-700:#103a82;
+  --blue-600:#1657c4;
+  --blue-500:#2563eb;
+  --blue-400:#4f8cff;
+  --blue-50:#eef4ff;
+  --ink:#0b1220;
+  --slate:#5a6b85;
+  --line:#e3e9f4;
+  --bg:#f6f8fc;
+  --white:#ffffff;
+  --green:#16a34a;
+  --amber:#f59e0b;
+  --shadow:0 10px 30px rgba(16,58,130,.10);
+  --shadow-lg:0 24px 60px rgba(16,58,130,.18);
+  --radius:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,.display{font-family:'Sora',sans-serif;letter-spacing:-.02em}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.hidden{display:none!important}
+
+/* ---------- HEADER ---------- */
+header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:32px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Sora';font-weight:800;font-size:1.3rem;color:var(--blue-900)}
+.logo .bolt{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--blue-500),var(--blue-700));display:grid;place-items:center;color:#fff;box-shadow:var(--shadow)}
+.nav-links{display:flex;gap:28px;margin-left:8px}
+.nav-links a{font-size:.94rem;font-weight:500;color:var(--slate);transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--blue-600)}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:14px}
+.search-mini{display:flex;align-items:center;gap:8px;background:var(--blue-50);border:1px solid var(--line);border-radius:999px;padding:9px 16px;color:var(--slate);font-size:.9rem;width:230px;transition:all .2s}
+.search-mini input{border:none;background:none;outline:none;width:100%;font-family:inherit;font-size:.9rem;color:var(--ink)}
+.search-mini:focus-within{border-color:var(--blue-400);background:#fff}
+.icon-btn{position:relative;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:var(--blue-900);background:var(--blue-50);transition:all .2s}
+.icon-btn:hover{background:var(--blue-500);color:#fff}
+.cart-count{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--amber);color:#3a2700;font-size:.72rem;font-weight:700;display:grid;place-items:center;font-family:'Sora'}
+.menu-toggle{display:none}
+.burger{width:42px;height:42px;border-radius:12px;background:var(--blue-50);display:grid;place-items:center;color:var(--blue-900)}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--blue-900),var(--blue-700) 60%,var(--blue-600));color:#fff}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.08) 1px,transparent 0);background-size:26px 26px;opacity:.6}
+.hero-glow{position:absolute;width:540px;height:540px;border-radius:50%;background:radial-gradient(circle,rgba(79,140,255,.55),transparent 65%);top:-160px;right:-120px;filter:blur(10px)}
+.hero-inner{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:84px 0 92px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:7px 15px;border-radius:999px;font-size:.82rem;font-weight:600;letter-spacing:.02em;margin-bottom:22px}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.25)}
+.hero h1{font-size:clamp(2.4rem,5vw,3.9rem);font-weight:800;line-height:1.04;margin-bottom:20px}
+.hero h1 .grad{background:linear-gradient(90deg,#a5c8ff,#fff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:1.08rem;color:rgba(255,255,255,.82);max-width:480px;margin-bottom:32px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 26px;border-radius:13px;font-weight:600;font-size:.97rem;font-family:'Sora';transition:transform .15s,box-shadow .2s,background .2s}
+.btn-primary{background:#fff;color:var(--blue-700)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.btn-ghost:hover{background:rgba(255,255,255,.2)}
+.hero-stats{display:flex;gap:34px;margin-top:42px}
+.hero-stats .s b{font-family:'Sora';font-size:1.7rem;font-weight:800;display:block}
+.hero-stats .s span{font-size:.85rem;color:rgba(255,255,255,.7)}
+.hero-visual{position:relative}
+.hp3d-stage{position:relative;width:100%;height:440px}
+#hp3d{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+#hp3d:active{cursor:grabbing}
+.hp3d-hint{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-size:.78rem;color:rgba(255,255,255,.65);font-weight:500;letter-spacing:.02em;pointer-events:none;animation:hintFade 4s ease-in-out forwards}
+@keyframes hintFade{0%,70%{opacity:1}100%{opacity:0}}
+.fb3{bottom:-6px;left:50%;transform:translateX(-50%);gap:18px;padding:14px 20px}
+@media(prefers-reduced-motion:reduce){.hp3d-hint{animation:none}}
+.product-float{background:#fff;color:var(--ink);border-radius:24px;padding:26px;box-shadow:var(--shadow-lg);transform:rotate(-3deg)}
+.product-float .pf-img{height:230px;border-radius:16px;background:linear-gradient(135deg,#dbe7ff,#f0f5ff);display:grid;place-items:center;margin-bottom:18px;font-size:5rem}
+.product-float .pf-row{display:flex;justify-content:space-between;align-items:center}
+.product-float h4{font-size:1.05rem}
+.product-float .price{font-family:'Sora';font-weight:800;color:var(--blue-600);font-size:1.2rem}
+.float-badge{position:absolute;background:#fff;color:var(--ink);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:10px;font-weight:600;font-size:.86rem;z-index:2}
+.fb1{top:4px;left:-18px;animation:bob 5s ease-in-out infinite}
+.fb2{top:90px;right:-24px;animation:bob 5s ease-in-out infinite .8s}
+.float-badge .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){.fb1,.fb2{animation:none}}
+
+/* ---------- TRUST BAR ---------- */
+.trust{background:var(--white);border-bottom:1px solid var(--line)}
+.trust-inner{display:flex;justify-content:space-between;gap:20px;padding:26px 0;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:13px;flex:1;min-width:200px}
+.trust-item .ti-ic{width:46px;height:46px;border-radius:13px;background:var(--blue-50);color:var(--blue-600);display:grid;place-items:center;flex-shrink:0}
+.trust-item b{font-family:'Sora';font-size:.95rem;display:block}
+.trust-item span{font-size:.82rem;color:var(--slate)}
+
+/* ---------- SECTION ---------- */
+section.block{padding:72px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:38px;gap:20px;flex-wrap:wrap}
+.sec-head .eb{color:var(--blue-600);font-weight:700;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.sec-head h2{font-size:clamp(1.7rem,3vw,2.4rem);font-weight:800;color:var(--blue-900)}
+.sec-head p{color:var(--slate);max-width:440px;margin-top:8px}
+.link-arrow{color:var(--blue-600);font-weight:600;font-family:'Sora';font-size:.95rem;display:inline-flex;align-items:center;gap:6px;transition:gap .2s}
+.link-arrow:hover{gap:11px}
+
+/* ---------- CATEGORIES ---------- */
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.cat-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px 22px;transition:transform .2s,box-shadow .2s,border-color .2s;cursor:pointer}
+.cat-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--blue-400)}
+.cat-card .ci{width:58px;height:58px;border-radius:15px;background:linear-gradient(135deg,var(--blue-50),#dbe7ff);display:grid;place-items:center;font-size:1.8rem;margin-bottom:16px}
+.cat-card h4{font-size:1.05rem;margin-bottom:4px}
+.cat-card span{color:var(--slate);font-size:.85rem}
+
+/* ---------- PRODUCT CARD ---------- */
+.prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column;position:relative}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.card .thumb{height:200px;background:linear-gradient(135deg,#eef4ff,#dbe7ff);display:grid;place-items:center;font-size:4.2rem;position:relative;overflow:hidden}
+.card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.card:hover .thumb img{transform:scale(1.06)}
+.tag{position:absolute;top:12px;left:12px;background:var(--blue-600);color:#fff;font-size:.72rem;font-weight:700;font-family:'Sora';padding:5px 11px;border-radius:999px}
+.tag.sale{background:var(--amber);color:#3a2700}
+.wish{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.9);display:grid;place-items:center;color:var(--slate);transition:all .2s}
+.wish:hover,.wish.on{background:var(--blue-500);color:#fff}
+.card .body{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card .cat-label{color:var(--blue-500);font-size:.76rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.card h4{font-size:1.02rem;font-weight:600;line-height:1.3}
+.stars{display:flex;align-items:center;gap:5px;color:var(--amber);font-size:.82rem}
+.stars span{color:var(--slate)}
+.card .foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding-top:8px}
+.price-box{display:flex;align-items:baseline;gap:8px}
+.price-now{font-family:'Sora';font-weight:800;font-size:1.18rem;color:var(--blue-900)}
+.price-old{font-size:.85rem;color:var(--slate);text-decoration:line-through}
+.add-btn{width:42px;height:42px;border-radius:12px;background:var(--blue-600);color:#fff;display:grid;place-items:center;transition:all .2s}
+.add-btn:hover{background:var(--blue-700);transform:scale(1.06)}
+
+/* ---------- BANNER ---------- */
+.promo{background:linear-gradient(120deg,var(--blue-700),var(--blue-500));border-radius:26px;padding:54px;color:#fff;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;position:relative;overflow:hidden}
+.promo::after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.1);top:-100px;right:60px}
+.promo h2{font-size:clamp(1.8rem,3vw,2.6rem);margin-bottom:12px}
+.promo p{color:rgba(255,255,255,.85);max-width:430px}
+.promo .pz{position:relative;font-size:7rem;line-height:1}
+
+/* ---------- LISTING PAGE ---------- */
+.page-head{background:linear-gradient(160deg,var(--blue-900),var(--blue-700));color:#fff;padding:48px 0}
+.crumbs{font-size:.85rem;color:rgba(255,255,255,.7);margin-bottom:12px}
+.crumbs a:hover{color:#fff}
+.page-head h1{font-size:2.2rem;font-weight:800}
+.page-head p{color:rgba(255,255,255,.8);margin-top:6px}
+.listing-wrap{display:grid;grid-template-columns:260px 1fr;gap:32px;padding:42px 0 80px}
+.filters{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;align-self:start;position:sticky;top:96px}
+.filter-group{padding:16px 0;border-bottom:1px solid var(--line)}
+.filter-group:last-child{border-bottom:none}
+.filter-group h5{font-family:'Sora';font-size:.95rem;margin-bottom:14px}
+.chk{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:.9rem;color:var(--slate);cursor:pointer}
+.chk input{accent-color:var(--blue-600);width:16px;height:16px}
+.chk:hover{color:var(--ink)}
+.price-range{display:flex;gap:10px;margin-top:6px}
+.price-range input{width:100%;padding:9px;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:.85rem}
+.list-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:14px}
+.result-count{color:var(--slate);font-size:.92rem}
+.result-count b{color:var(--ink);font-family:'Sora'}
+.sort-sel{padding:11px 16px;border:1px solid var(--line);border-radius:12px;font-family:inherit;background:#fff;font-size:.9rem;color:var(--ink);cursor:pointer}
+.prod-grid.list{grid-template-columns:repeat(3,1fr)}
+.filter-toggle{display:none}
+
+/* ---------- PRODUCT DETAIL ---------- */
+.detail-wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:54px;padding:48px 0 70px}
+.gallery .main-img{height:430px;background:linear-gradient(135deg,#eef4ff,#dbe7ff);border-radius:22px;display:grid;place-items:center;font-size:9rem;margin-bottom:16px;border:1px solid var(--line);overflow:hidden}
+.gallery .main-img img{width:100%;height:100%;object-fit:cover}
+.thumbs .t img{width:100%;height:100%;object-fit:cover;border-radius:11px}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.thumbs .t{height:84px;background:#fff;border:2px solid var(--line);border-radius:13px;display:grid;place-items:center;font-size:2rem;cursor:pointer;transition:border-color .2s;overflow:hidden}
+.thumbs .t.active,.thumbs .t:hover{border-color:var(--blue-500)}
+.detail-info .cat-label{color:var(--blue-500);font-weight:700;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+.detail-info h1{font-size:2.1rem;font-weight:800;margin:8px 0 14px;color:var(--blue-900);line-height:1.15}
+.rate-row{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.rate-row .stars{font-size:1rem}
+.in-stock{color:var(--green);font-weight:600;font-size:.88rem;display:flex;align-items:center;gap:6px}
+.detail-price{display:flex;align-items:baseline;gap:12px;margin-bottom:22px}
+.detail-price .now{font-family:'Sora';font-weight:800;font-size:2.2rem;color:var(--blue-900)}
+.detail-price .old{font-size:1.1rem;color:var(--slate);text-decoration:line-through}
+.detail-price .save{background:var(--blue-50);color:var(--blue-600);font-weight:700;font-size:.82rem;padding:5px 12px;border-radius:999px;font-family:'Sora'}
+.detail-desc{color:var(--slate);line-height:1.7;margin-bottom:26px}
+.opt-label{font-family:'Sora';font-weight:600;font-size:.9rem;margin-bottom:10px}
+.swatches{display:flex;gap:10px;margin-bottom:24px}
+.sw{padding:9px 18px;border:1.5px solid var(--line);border-radius:11px;font-size:.88rem;font-weight:500;cursor:pointer;transition:all .2s}
+.sw.active,.sw:hover{border-color:var(--blue-500);color:var(--blue-600);background:var(--blue-50)}
+.qty-cart{display:flex;gap:14px;margin-bottom:26px;flex-wrap:wrap}
+.qty{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:13px;overflow:hidden}
+.qty button{width:46px;height:52px;font-size:1.3rem;color:var(--blue-700);transition:background .2s}
+.qty button:hover{background:var(--blue-50)}
+.qty span{width:46px;text-align:center;font-family:'Sora';font-weight:700}
+.btn-cart{flex:1;min-width:200px;justify-content:center;background:var(--blue-600);color:#fff;font-size:1rem}
+.btn-cart:hover{background:var(--blue-700);transform:translateY(-2px);box-shadow:var(--shadow)}
+.feat-list{border-top:1px solid var(--line);padding-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.feat-list .f{display:flex;align-items:center;gap:10px;font-size:.9rem;color:var(--slate)}
+.feat-list .f .fi{width:32px;height:32px;border-radius:9px;background:var(--blue-50);color:var(--blue-600);display:grid;place-items:center;flex-shrink:0}
+
+/* ---------- CART ---------- */
+.cart-wrap{display:grid;grid-template-columns:1fr 360px;gap:32px;padding:42px 0 80px}
+.cart-items{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:8px 24px}
+.cart-row{display:grid;grid-template-columns:90px 1fr auto auto;gap:18px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+.cart-row:last-child{border-bottom:none}
+.cart-row .cimg{width:90px;height:90px;border-radius:14px;background:linear-gradient(135deg,#eef4ff,#dbe7ff);display:grid;place-items:center;font-size:2.6rem;overflow:hidden}
+.cart-row .cimg img{width:100%;height:100%;object-fit:cover}
+.cart-row h4{font-size:1.02rem;margin-bottom:4px}
+.cart-row .meta{color:var(--slate);font-size:.84rem}
+.cart-row .cprice{font-family:'Sora';font-weight:800;color:var(--blue-900);font-size:1.05rem;white-space:nowrap}
+.remove{color:var(--slate);font-size:.82rem;display:inline-flex;align-items:center;gap:5px;margin-top:8px;transition:color .2s}
+.remove:hover{color:#dc2626}
+.cart-qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px}
+.cart-qty button{width:34px;height:36px;color:var(--blue-700)}
+.cart-qty span{width:34px;text-align:center;font-family:'Sora';font-weight:600;font-size:.9rem}
+.summary{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;align-self:start;position:sticky;top:96px}
+.summary h3{font-family:'Sora';font-size:1.2rem;margin-bottom:20px}
+.sum-row{display:flex;justify-content:space-between;padding:11px 0;color:var(--slate);font-size:.94rem}
+.sum-row.total{border-top:1px solid var(--line);margin-top:10px;padding-top:18px;color:var(--ink);font-family:'Sora';font-weight:800;font-size:1.3rem}
+.promo-input{display:flex;gap:8px;margin:18px 0}
+.promo-input input{flex:1;padding:12px;border:1px solid var(--line);border-radius:11px;font-family:inherit;font-size:.88rem}
+.promo-input button{padding:0 18px;background:var(--blue-50);color:var(--blue-600);border-radius:11px;font-weight:600;font-family:'Sora';font-size:.88rem}
+.btn-checkout{width:100%;justify-content:center;background:var(--blue-600);color:#fff;margin-top:8px;font-size:1rem}
+.btn-checkout:hover{background:var(--blue-700)}
+.cart-empty{text-align:center;padding:70px 20px;color:var(--slate)}
+.cart-empty .ce-ic{font-size:4rem;margin-bottom:16px}
+.cart-empty h3{font-family:'Sora';color:var(--ink);margin-bottom:8px}
+
+/* ---------- FOOTER ---------- */
+footer{background:var(--blue-900);color:rgba(255,255,255,.75);padding:64px 0 28px;margin-top:20px}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.1)}
+.foot-brand .logo{color:#fff;margin-bottom:16px}
+.foot-brand p{font-size:.9rem;max-width:280px;line-height:1.7}
+.foot-col h5{color:#fff;font-family:'Sora';font-size:.95rem;margin-bottom:16px}
+.foot-col a{display:block;font-size:.9rem;padding:6px 0;transition:color .2s}
+.foot-col a:hover{color:var(--blue-400)}
+.socials{display:flex;gap:10px;margin-top:18px}
+.socials a{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.1);display:grid;place-items:center;color:#fff;transition:background .2s}
+.socials a:hover{background:var(--blue-500)}
+.foot-bottom{display:flex;justify-content:space-between;padding-top:26px;font-size:.84rem;flex-wrap:wrap;gap:10px}
+
+/* ---------- TOAST ---------- */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--blue-900);color:#fff;padding:15px 24px;border-radius:14px;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:11px;font-weight:600;font-size:.92rem;z-index:200;transition:transform .35s cubic-bezier(.2,.8,.3,1);font-family:'Sora'}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast .ti{width:26px;height:26px;border-radius:50%;background:var(--green);display:grid;place-items:center}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:54px}
+  .hero-visual{max-width:460px;margin:0 auto;width:100%}
+  .hp3d-stage{height:400px}
+  .cat-grid{grid-template-columns:repeat(2,1fr)}
+  .prod-grid{grid-template-columns:repeat(3,1fr)}
+  .prod-grid.list{grid-template-columns:repeat(2,1fr)}
+  .detail-wrap{grid-template-columns:1fr;gap:36px}
+  .gallery .main-img{height:360px}
+}
+@media(max-width:860px){
+  .nav-links,.search-mini{display:none}
+  .menu-toggle{display:grid}
+  .listing-wrap{grid-template-columns:1fr}
+  .filters{position:static;display:none}
+  .filters.open{display:block}
+  .filter-toggle{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;background:#fff;border:1px solid var(--line);border-radius:12px;font-weight:600;font-family:'Sora';font-size:.9rem;color:var(--blue-700)}
+  .cart-wrap{grid-template-columns:1fr}
+  .summary{position:static}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .promo{padding:38px;grid-template-columns:1fr}
+  .promo .pz{display:none}
+}
+@media(max-width:600px){
+  .wrap{padding:0 18px}
+  .prod-grid,.prod-grid.list{grid-template-columns:repeat(2,1fr)}
+  .hero-stats{gap:22px}
+  .trust-inner{gap:14px}
+  .trust-item{min-width:46%}
+  .foot-grid{grid-template-columns:1fr}
+  .card .thumb{height:150px;font-size:3rem}
+  .cart-row{grid-template-columns:64px 1fr;gap:12px}
+  .cart-row .cimg{width:64px;height:64px;font-size:1.8rem}
+  .cart-row .cprice{grid-column:2;text-align:left}
+  .cart-row .cart-qty{grid-column:2}
+  .feat-list{grid-template-columns:1fr}
+  .sec-head{align-items:flex-start}
+  .hp3d-stage{height:340px}
+  .float-badge{font-size:.78rem;padding:10px 13px}
+  .fb1{left:-6px} .fb2{right:-6px}
+}
+@media(max-width:420px){
+  .prod-grid,.prod-grid.list,.cat-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#" onclick="go('home');return false">
+      <span class="bolt">⚡</span>Voltify
+    </a>
+    <nav class="nav-links">
+      <a href="#" onclick="go('home');return false" data-nav="home" class="active">Home</a>
+      <a href="#" onclick="go('listing');return false" data-nav="listing">Shop</a>
+      <a href="#" onclick="go('listing');return false">Deals</a>
+      <a href="#" onclick="go('home');return false">Support</a>
+    </nav>
+    <div class="nav-right">
+      <div class="search-mini">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input placeholder="Search gadgets...">
+      </div>
+      <button class="icon-btn" onclick="go('cart')" aria-label="Cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="burger menu-toggle" onclick="toggleMenu()" aria-label="Menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HOME ============ -->
+<main id="page-home">
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="wrap hero-inner">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>Free delivery across Lagos & Abuja</span>
+        <h1>Tech that <span class="grad">keeps up</span> with your hustle.</h1>
+        <p>Genuine gadgets, real warranties, and same-day delivery in Lagos. From flagship phones to studio-grade audio — Voltify is Nigeria's smart way to shop electronics.</p>
+        <div class="hero-cta">
+          <button class="btn btn-primary" onclick="go('listing')">
+            Shop all gadgets
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+          <button class="btn btn-ghost" onclick="go('listing')">View today's deals</button>
+        </div>
+        <div class="hero-stats">
+          <div class="s"><b>12k+</b><span>Happy customers</span></div>
+          <div class="s"><b>4.9★</b><span>Average rating</span></div>
+          <div class="s"><b>24hr</b><span>Lagos delivery</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hp3d-stage">
+          <canvas id="hp3d" aria-label="Rotating 3D headphone — drag to spin"></canvas>
+          <span class="hp3d-hint">⟲ drag to rotate</span>
+        </div>
+        <div class="float-badge fb1"><span class="ic" style="background:var(--green)">✓</span>Genuine warranty</div>
+        <div class="float-badge fb2"><span class="ic" style="background:var(--blue-500)">🚚</span>Ships today</div>
+        <div class="float-badge fb3">
+          <div><h4 style="font-family:'Sora';font-size:.95rem;margin:0;color:var(--ink)">SoundCore Pro Max</h4><span style="color:var(--slate);font-size:.78rem">Wireless ANC headphones</span></div>
+          <span style="font-family:'Sora';font-weight:800;color:var(--blue-600);font-size:1.05rem;white-space:nowrap">₦189,000</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="trust">
+    <div class="wrap trust-inner">
+      <div class="trust-item"><span class="ti-ic">🚚</span><div><b>Fast delivery</b><span>Same-day in Lagos</span></div></div>
+      <div class="trust-item"><span class="ti-ic">🛡️</span><div><b>Genuine products</b><span>1-year warranty</span></div></div>
+      <div class="trust-item"><span class="ti-ic">💳</span><div><b>Secure payment</b><span>Pay on delivery too</span></div></div>
+      <div class="trust-item"><span class="ti-ic">↩️</span><div><b>Easy returns</b><span>7-day return policy</span></div></div>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="eb">Browse</div><h2>Shop by category</h2></div>
+        <a class="link-arrow" onclick="go('listing')">View all →</a>
+      </div>
+      <div class="cat-grid" id="catGrid"></div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="eb">Trending now</div><h2>Featured gadgets</h2><p>Hand-picked best sellers our customers can't stop buying.</p></div>
+        <a class="link-arrow" onclick="go('listing')">See all products →</a>
+      </div>
+      <div class="prod-grid" id="featuredGrid"></div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <div class="promo">
+        <div>
+          <span class="eyebrow" style="background:rgba(255,255,255,.15)">Limited offer</span>
+          <h2>Up to 35% off audio gear</h2>
+          <p>Upgrade your sound this season. Premium headphones, earbuds and speakers — now at their lowest prices of the year.</p>
+          <button class="btn btn-primary" style="margin-top:24px" onclick="go('listing')">Grab the deal</button>
+        </div>
+        <div class="pz">🎧</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ LISTING ============ -->
+<main id="page-listing" class="hidden">
+  <div class="page-head">
+    <div class="wrap">
+      <div class="crumbs"><a onclick="go('home')">Home</a> / Shop</div>
+      <h1>All Gadgets</h1>
+      <p>Genuine electronics with warranty, delivered nationwide.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="listing-wrap">
+      <aside class="filters" id="filterPanel">
+        <div class="filter-group">
+          <h5>Category</h5>
+          <label class="chk"><input type="checkbox" class="f-cat" value="Phones" onchange="applyFilters()">Phones</label>
+          <label class="chk"><input type="checkbox" class="f-cat" value="Audio" onchange="applyFilters()">Audio</label>
+          <label class="chk"><input type="checkbox" class="f-cat" value="Laptops" onchange="applyFilters()">Laptops</label>
+          <label class="chk"><input type="checkbox" class="f-cat" value="Wearables" onchange="applyFilters()">Wearables</label>
+          <label class="chk"><input type="checkbox" class="f-cat" value="Accessories" onchange="applyFilters()">Accessories</label>
+        </div>
+        <div class="filter-group">
+          <h5>Price range (₦)</h5>
+          <div class="price-range">
+            <input type="number" id="pMin" placeholder="Min" oninput="applyFilters()">
+            <input type="number" id="pMax" placeholder="Max" oninput="applyFilters()">
+          </div>
+        </div>
+        <div class="filter-group">
+          <h5>Rating</h5>
+          <label class="chk"><input type="checkbox" class="f-rate" value="4.5" onchange="applyFilters()">4.5 & up ★</label>
+          <label class="chk"><input type="checkbox" class="f-rate" value="4" onchange="applyFilters()">4.0 & up ★</label>
+        </div>
+        <div class="filter-group">
+          <h5>Availability</h5>
+          <label class="chk"><input type="checkbox" id="fStock" onchange="applyFilters()">In stock only</label>
+        </div>
+      </aside>
+      <div>
+        <div class="list-top">
+          <button class="filter-toggle" onclick="document.getElementById('filterPanel').classList.toggle('open')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filters
+          </button>
+          <div class="result-count"><b id="resCount">0</b> products found</div>
+          <select class="sort-sel" id="sortSel" onchange="applyFilters()">
+            <option value="featured">Sort: Featured</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+            <option value="rating">Top rated</option>
+          </select>
+        </div>
+        <div class="prod-grid list" id="listGrid"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ============ DETAIL ============ -->
+<main id="page-detail" class="hidden">
+  <div class="wrap">
+    <div class="crumbs" style="color:var(--slate);padding-top:24px"><a onclick="go('home')" style="color:var(--blue-600)">Home</a> / <a onclick="go('listing')" style="color:var(--blue-600)">Shop</a> / <span id="dCrumb"></span></div>
+    <div class="detail-wrap">
+      <div class="gallery">
+        <div class="main-img" id="dMainImg">📱</div>
+        <div class="thumbs" id="dThumbs"></div>
+      </div>
+      <div class="detail-info">
+        <div class="cat-label" id="dCat"></div>
+        <h1 id="dName"></h1>
+        <div class="rate-row">
+          <span class="stars" id="dStars"></span>
+          <span class="in-stock">● <span id="dStock">In stock</span></span>
+        </div>
+        <div class="detail-price">
+          <span class="now" id="dPrice"></span>
+          <span class="old" id="dOld"></span>
+          <span class="save" id="dSave"></span>
+        </div>
+        <p class="detail-desc" id="dDesc"></p>
+        <div class="opt-label">Color</div>
+        <div class="swatches" id="dSwatches"></div>
+        <div class="qty-cart">
+          <div class="qty">
+            <button onclick="dQty(-1)">−</button>
+            <span id="dQtyVal">1</span>
+            <button onclick="dQty(1)">+</button>
+          </div>
+          <button class="btn btn-cart" onclick="addFromDetail()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+            Add to cart
+          </button>
+        </div>
+        <div class="feat-list">
+          <div class="f"><span class="fi">🚚</span>Free Lagos delivery</div>
+          <div class="f"><span class="fi">🛡️</span>1-year warranty</div>
+          <div class="f"><span class="fi">↩️</span>7-day returns</div>
+          <div class="f"><span class="fi">💳</span>Pay on delivery</div>
+        </div>
+      </div>
+    </div>
+    <section class="block" style="padding-top:0">
+      <div class="sec-head"><div><div class="eb">You may also like</div><h2>Related products</h2></div></div>
+      <div class="prod-grid" id="relatedGrid"></div>
+    </section>
+  </div>
+</main>
+
+<!-- ============ CART ============ -->
+<main id="page-cart" class="hidden">
+  <div class="page-head">
+    <div class="wrap">
+      <div class="crumbs"><a onclick="go('home')">Home</a> / Cart</div>
+      <h1>Your Cart</h1>
+    </div>
+  </div>
+  <div class="wrap">
+    <div id="cartContent"></div>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="logo"><span class="bolt">⚡</span>Voltify</a>
+        <p>Nigeria's trusted electronics store. Genuine gadgets, real warranties, and lightning-fast delivery from Lagos to your doorstep.</p>
+        <div class="socials">
+          <a aria-label="Instagram">📷</a><a aria-label="Twitter">𝕏</a><a aria-label="Facebook">f</a><a aria-label="WhatsApp">💬</a>
+        </div>
+      </div>
+      <div class="foot-col"><h5>Shop</h5><a onclick="go('listing')">Phones</a><a onclick="go('listing')">Audio</a><a onclick="go('listing')">Laptops</a><a onclick="go('listing')">Wearables</a></div>
+      <div class="foot-col"><h5>Company</h5><a>About us</a><a>Careers</a><a>Stores</a><a>Blog</a></div>
+      <div class="foot-col"><h5>Support</h5><a>Help center</a><a>Track order</a><a>Returns</a><a>Warranty</a></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Voltify. Designed in Lagos. All rights reserved.</span>
+      <span>Privacy · Terms · Cookies</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"><span class="ti">✓</span><span id="toastMsg">Added to cart</span></div>
+
+<script>
+// ---------- DATA ----------
+const products=[
+  {id:1,name:"Galaxy Edge S25 Ultra",cat:"Phones",emoji:"📱",img:"https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=800&q=80&auto=format&fit=crop",price:1250000,old:1399000,rating:4.9,reviews:412,stock:true,featured:true,colors:["Titanium","Phantom Black","Sky Blue"],desc:"A 6.8\" Dynamic AMOLED display, 200MP pro camera system, and all-day battery. Built for creators and power users who refuse to slow down."},
+  {id:2,name:"SoundCore Pro Max",cat:"Audio",emoji:"🎧",img:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&q=80&auto=format&fit=crop",price:189000,old:259000,rating:4.8,reviews:1203,stock:true,featured:true,colors:["Midnight","Silver","Navy"],desc:"Industry-leading active noise cancellation, 40-hour battery, and studio-tuned drivers. Your commute just got a whole lot quieter."},
+  {id:3,name:"VoltBook Air 14 M3",cat:"Laptops",emoji:"💻",img:"https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=800&q=80&auto=format&fit=crop",price:1680000,old:null,rating:4.9,reviews:289,stock:true,featured:true,colors:["Space Grey","Starlight"],desc:"Featherweight 1.2kg chassis, blazing M3 chip, and 18-hour battery life. The laptop that disappears into your bag and your workflow."},
+  {id:4,name:"Pulse Watch Series 9",cat:"Wearables",emoji:"⌚",img:"https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=800&q=80&auto=format&fit=crop",price:298000,old:340000,rating:4.7,reviews:567,stock:true,featured:true,colors:["Graphite","Rose Gold","Silver"],desc:"Advanced health tracking, always-on Retina display, and rugged build. Track every heartbeat, run, and notification on your wrist."},
+  {id:5,name:"AeroBuds Pro 2",cat:"Audio",emoji:"🎵",img:"https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=800&q=80&auto=format&fit=crop",price:124000,old:159000,rating:4.6,reviews:892,stock:true,featured:false,colors:["White","Black"],desc:"Compact earbuds with adaptive ANC and crystal-clear calls. Pocketable power for music lovers on the move."},
+  {id:6,name:"NovaPhone 12 Lite",cat:"Phones",emoji:"📲",img:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=800&q=80&auto=format&fit=crop",price:389000,old:null,rating:4.5,reviews:340,stock:true,featured:false,colors:["Ocean","Mint","Black"],desc:"A bright 120Hz display, dependable triple camera, and two-day battery — premium feel at a price that just makes sense."},
+  {id:7,name:"GameForce X Laptop",cat:"Laptops",emoji:"🖥️",img:"https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=800&q=80&auto=format&fit=crop",price:2150000,old:2399000,rating:4.8,reviews:178,stock:false,featured:false,colors:["Stealth Black"],desc:"RTX-class graphics, 240Hz display, and aggressive cooling. Desktop-grade performance you can actually carry to the LAN party."},
+  {id:8,name:"FitBand Lite",cat:"Wearables",emoji:"⌚",img:"https://images.unsplash.com/photo-1576243345690-4e4b79b63288?w=800&q=80&auto=format&fit=crop",price:64000,old:79000,rating:4.4,reviews:1450,stock:true,featured:false,colors:["Black","Coral","Blue"],desc:"14-day battery, sleep and heart-rate tracking, and a featherlight band. Smart fitness without the smartwatch price."},
+  {id:9,name:"ChargePad Wireless 3-in-1",cat:"Accessories",emoji:"🔌",img:"https://images.unsplash.com/photo-1591290619762-d7d1a6cf2c61?w=800&q=80&auto=format&fit=crop",price:48000,old:62000,rating:4.6,reviews:723,stock:true,featured:false,colors:["White","Black"],desc:"Charge your phone, watch and earbuds at once. A clean desk and a fully-juiced kit, every single morning."},
+  {id:10,name:"BoomBox Portable XL",cat:"Audio",emoji:"🔊",img:"https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=800&q=80&auto=format&fit=crop",price:142000,old:null,rating:4.7,reviews:498,stock:true,featured:false,colors:["Black","Red","Teal"],desc:"Room-filling 360° sound, 24-hour battery, and IPX7 waterproofing. The life of every beach trip and backyard party."},
+  {id:11,name:"ProCase Rugged Shield",cat:"Accessories",emoji:"📦",img:"https://images.unsplash.com/photo-1601593346740-925612772716?w=800&q=80&auto=format&fit=crop",price:22000,old:29000,rating:4.5,reviews:980,stock:true,featured:false,colors:["Clear","Black","Navy"],desc:"Military-grade drop protection that stays slim. Keep your investment safe without hiding its design."},
+  {id:12,name:"VisionPad 11 Pro",cat:"Phones",emoji:"📱",img:"https://images.unsplash.com/photo-1561154464-82e9adf32764?w=800&q=80&auto=format&fit=crop",price:720000,old:799000,rating:4.7,reviews:256,stock:true,featured:false,colors:["Graphite","Silver","Gold"],desc:"A stunning 11\" tablet with stylus support and laptop-class power. Sketch, stream and work from anywhere."}
+];
+const categories=[
+  {name:"Phones",emoji:"📱",count:3},
+  {name:"Audio",emoji:"🎧",count:3},
+  {name:"Laptops",emoji:"💻",count:2},
+  {name:"Wearables",emoji:"⌚",count:2}
+];
+
+let cart=[];
+let currentProduct=null, dQtyVal=1, dColor=0;
+
+const fmt=n=>"₦"+n.toLocaleString('en-NG');
+const starStr=r=>"★".repeat(Math.round(r))+"☆".repeat(5-Math.round(r));
+
+// ---------- NAV ----------
+function go(page){
+  ['home','listing','detail','cart'].forEach(p=>document.getElementById('page-'+p).classList.add('hidden'));
+  document.getElementById('page-'+page).classList.remove('hidden');
+  document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===page));
+  document.getElementById('filterPanel')?.classList.remove('open');
+  window.scrollTo({top:0,behavior:'instant'});
+  if(page==='cart')renderCart();
+}
+function toggleMenu(){alert('Mobile menu — would expand nav links in production.');}
+
+// ---------- CARD TEMPLATE ----------
+function card(p){
+  const tag=p.old?`<span class="tag sale">Sale</span>`:(p.featured?`<span class="tag">Hot</span>`:'');
+  return `<div class="card">
+    <div class="thumb" onclick="openDetail(${p.id})" style="cursor:pointer">
+      ${tag}
+      <button class="wish" onclick="event.stopPropagation();this.classList.toggle('on')">♥</button>
+      <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.replaceWith(document.createTextNode('${p.emoji}'))">
+    </div>
+    <div class="body">
+      <span class="cat-label">${p.cat}</span>
+      <h4 onclick="openDetail(${p.id})" style="cursor:pointer">${p.name}</h4>
+      <div class="stars">${starStr(p.rating)} <span>(${p.reviews})</span></div>
+      <div class="foot">
+        <div class="price-box">
+          <span class="price-now">${fmt(p.price)}</span>
+          ${p.old?`<span class="price-old">${fmt(p.old)}</span>`:''}
+        </div>
+        <button class="add-btn" onclick="addToCart(${p.id})" aria-label="Add to cart">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ---------- RENDER HOME ----------
+document.getElementById('catGrid').innerHTML=categories.map(c=>
+  `<div class="cat-card" onclick="filterCat('${c.name}')">
+    <div class="ci">${c.emoji}</div>
+    <h4>${c.name}</h4><span>${c.count} products</span>
+  </div>`).join('');
+document.getElementById('featuredGrid').innerHTML=products.filter(p=>p.featured).map(card).join('');
+
+// ---------- LISTING ----------
+function filterCat(name){
+  go('listing');
+  document.querySelectorAll('.f-cat').forEach(c=>c.checked=c.value===name);
+  applyFilters();
+}
+function applyFilters(){
+  const cats=[...document.querySelectorAll('.f-cat:checked')].map(c=>c.value);
+  const rates=[...document.querySelectorAll('.f-rate:checked')].map(c=>parseFloat(c.value));
+  const min=parseFloat(document.getElementById('pMin').value)||0;
+  const max=parseFloat(document.getElementById('pMax').value)||Infinity;
+  const stockOnly=document.getElementById('fStock').checked;
+  const sort=document.getElementById('sortSel').value;
+  let list=products.filter(p=>
+    (cats.length?cats.includes(p.cat):true)&&
+    (rates.length?p.rating>=Math.min(...rates):true)&&
+    p.price>=min&&p.price<=max&&
+    (stockOnly?p.stock:true));
+  if(sort==='low')list.sort((a,b)=>a.price-b.price);
+  if(sort==='high')list.sort((a,b)=>b.price-a.price);
+  if(sort==='rating')list.sort((a,b)=>b.rating-a.rating);
+  document.getElementById('resCount').textContent=list.length;
+  document.getElementById('listGrid').innerHTML=list.length?list.map(card).join(''):
+    `<div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--slate)"><div style="font-size:3rem">🔍</div><h3 style="font-family:Sora;color:var(--ink);margin-top:12px">No products match</h3><p>Try adjusting your filters.</p></div>`;
+}
+applyFilters();
+
+// ---------- DETAIL ----------
+function openDetail(id){
+  currentProduct=products.find(p=>p.id===id);
+  dQtyVal=1;dColor=0;
+  const p=currentProduct;
+  document.getElementById('dCrumb').textContent=p.name;
+  document.getElementById('dMainImg').innerHTML=`<img src="${p.img}" alt="${p.name}" onerror="this.parentElement.textContent='${p.emoji}'">`;
+  document.getElementById('dCat').textContent=p.cat;
+  document.getElementById('dName').textContent=p.name;
+  document.getElementById('dStars').innerHTML=`${starStr(p.rating)} <span style="color:var(--slate)">${p.rating} (${p.reviews} reviews)</span>`;
+  document.getElementById('dStock').textContent=p.stock?'In stock':'Out of stock';
+  document.getElementById('dPrice').textContent=fmt(p.price);
+  document.getElementById('dOld').textContent=p.old?fmt(p.old):'';
+  document.getElementById('dSave').textContent=p.old?`Save ${Math.round((1-p.price/p.old)*100)}%`:'';
+  document.getElementById('dSave').style.display=p.old?'inline':'none';
+  document.getElementById('dDesc').textContent=p.desc;
+  document.getElementById('dQtyVal').textContent=1;
+  document.getElementById('dThumbs').innerHTML=[0,1,2,3].map(i=>
+    `<div class="t ${i===0?'active':''}" onclick="document.querySelectorAll('.thumbs .t').forEach(x=>x.classList.remove('active'));this.classList.add('active')"><img src="${p.img}" alt="" onerror="this.parentElement.textContent='${p.emoji}'"></div>`).join('');
+  document.getElementById('dSwatches').innerHTML=p.colors.map((c,i)=>
+    `<span class="sw ${i===0?'active':''}" onclick="dColor=${i};document.querySelectorAll('#dSwatches .sw').forEach(x=>x.classList.remove('active'));this.classList.add('active')">${c}</span>`).join('');
+  document.getElementById('relatedGrid').innerHTML=products.filter(x=>x.cat===p.cat&&x.id!==p.id).slice(0,4).map(card).join('')||products.filter(x=>x.id!==p.id).slice(0,4).map(card).join('');
+  go('detail');
+}
+function dQty(d){dQtyVal=Math.max(1,dQtyVal+d);document.getElementById('dQtyVal').textContent=dQtyVal;}
+function addFromDetail(){addToCart(currentProduct.id,dQtyVal,currentProduct.colors[dColor]);}
+
+// ---------- CART ----------
+function addToCart(id,qty=1,color=null){
+  const p=products.find(x=>x.id===id);
+  const c=color||p.colors[0];
+  const existing=cart.find(i=>i.id===id&&i.color===c);
+  if(existing)existing.qty+=qty;
+  else cart.push({id,qty,color:c});
+  updateCount();
+  showToast(`${p.name} added to cart`);
+}
+function updateCount(){
+  const n=cart.reduce((s,i)=>s+i.qty,0);
+  document.getElementById('cartCount').textContent=n;
+}
+function changeQty(idx,d){
+  cart[idx].qty+=d;
+  if(cart[idx].qty<=0)cart.splice(idx,1);
+  updateCount();renderCart();
+}
+function removeItem(idx){cart.splice(idx,1);updateCount();renderCart();}
+function renderCart(){
+  const el=document.getElementById('cartContent');
+  if(!cart.length){
+    el.innerHTML=`<div class="cart-empty">
+      <div class="ce-ic">🛒</div>
+      <h3>Your cart is empty</h3>
+      <p style="margin-bottom:24px">Looks like you haven't added anything yet.</p>
+      <button class="btn btn-primary" style="background:var(--blue-600);color:#fff" onclick="go('listing')">Start shopping</button>
+    </div>`;return;
+  }
+  const sub=cart.reduce((s,i)=>s+products.find(p=>p.id===i.id).price*i.qty,0);
+  const ship=sub>500000?0:5000;
+  const total=sub+ship;
+  el.innerHTML=`<div class="cart-wrap">
+    <div class="cart-items">
+      ${cart.map((i,idx)=>{const p=products.find(x=>x.id===i.id);return `
+        <div class="cart-row">
+          <div class="cimg"><img src="${p.img}" alt="${p.name}" onerror="this.parentElement.textContent='${p.emoji}'"></div>
+          <div>
+            <h4>${p.name}</h4>
+            <div class="meta">${p.cat} · ${i.color}</div>
+            <button class="remove" onclick="removeItem(${idx})">🗑 Remove</button>
+          </div>
+          <div class="cart-qty">
+            <button onclick="changeQty(${idx},-1)">−</button>
+            <span>${i.qty}</span>
+            <button onclick="changeQty(${idx},1)">+</button>
+          </div>
+          <div class="cprice">${fmt(p.price*i.qty)}</div>
+        </div>`;}).join('')}
+    </div>
+    <div class="summary">
+      <h3>Order summary</h3>
+      <div class="sum-row"><span>Subtotal</span><span>${fmt(sub)}</span></div>
+      <div class="sum-row"><span>Delivery</span><span>${ship?fmt(ship):'<b style="color:var(--green)">Free</b>'}</span></div>
+      <div class="promo-input">
+        <input placeholder="Promo code">
+        <button onclick="showToast('Promo code applied!')">Apply</button>
+      </div>
+      <div class="sum-row total"><span>Total</span><span>${fmt(total)}</span></div>
+      <button class="btn btn-checkout" onclick="showToast('Proceeding to checkout...')">
+        Checkout securely
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+      <p style="text-align:center;color:var(--slate);font-size:.82rem;margin-top:14px">🔒 Secure checkout · Pay on delivery available</p>
+    </div>
+  </div>`;
+}
+
+// ---------- TOAST ----------
+let toastTimer;
+function showToast(msg){
+  document.getElementById('toastMsg').textContent=msg;
+  const t=document.getElementById('toast');
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),2400);
+}
+
+// ---------- 3D HEADPHONE (Three.js) ----------
+(function(){
+  const canvas=document.getElementById('hp3d');
+  if(!canvas||typeof THREE==='undefined')return;
+
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(38,1,0.1,100);
+  camera.position.set(0,0.2,8.4);
+
+  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  renderer.setClearColor(0x000000,0); // transparent — sits on hero bg
+
+  function size(){
+    const r=canvas.parentElement.getBoundingClientRect();
+    renderer.setSize(r.width,r.height,false);
+    camera.aspect=r.width/r.height;
+    camera.updateProjectionMatrix();
+  }
+  size();
+
+  // ---- Lighting ----
+  scene.add(new THREE.AmbientLight(0xbcd4ff,0.55));
+  const key=new THREE.DirectionalLight(0xffffff,1.5); key.position.set(4,6,7); scene.add(key);
+  const rim=new THREE.DirectionalLight(0x4f8cff,1.7); rim.position.set(-6,2,-4); scene.add(rim);
+  const fill=new THREE.DirectionalLight(0xffffff,0.5); fill.position.set(-3,-4,5); scene.add(fill);
+
+  // ---- Materials ----
+  const matShell=new THREE.MeshStandardMaterial({color:0x1657c4,metalness:0.55,roughness:0.28});
+  const matAccent=new THREE.MeshStandardMaterial({color:0x0a1f44,metalness:0.6,roughness:0.35});
+  const matCushion=new THREE.MeshStandardMaterial({color:0x0b1220,metalness:0.1,roughness:0.85});
+  const matMetal=new THREE.MeshStandardMaterial({color:0xcdd9f2,metalness:0.95,roughness:0.22});
+  const matDetail=new THREE.MeshStandardMaterial({color:0x4f8cff,metalness:0.4,roughness:0.4});
+
+  const hp=new THREE.Group();
+
+  // ---- Ear cup builder ----
+  function earCup(side){
+    const g=new THREE.Group();
+    const x=2.05*side;
+    // outer shell
+    const shell=new THREE.Mesh(new THREE.CylinderGeometry(1.35,1.5,0.85,48),matShell);
+    shell.rotation.z=Math.PI/2; shell.position.x=x; g.add(shell);
+    // outer face plate
+    const plate=new THREE.Mesh(new THREE.CylinderGeometry(1.12,1.12,0.12,48),matAccent);
+    plate.rotation.z=Math.PI/2; plate.position.x=x+0.45*side; g.add(plate);
+    // accent ring
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(1.18,0.07,16,48),matDetail);
+    ring.position.x=x+0.46*side; ring.rotation.y=Math.PI/2; g.add(ring);
+    // cushion (ear pad)
+    const cushion=new THREE.Mesh(new THREE.TorusGeometry(1.18,0.42,20,48),matCushion);
+    cushion.position.x=x-0.5*side; cushion.rotation.y=Math.PI/2; g.add(cushion);
+    // inner mesh disc
+    const inner=new THREE.Mesh(new THREE.CircleGeometry(0.95,40),matAccent);
+    inner.position.x=x-0.72*side; inner.rotation.y=Math.PI/2*side; g.add(inner);
+    return g;
+  }
+  hp.add(earCup(1));
+  hp.add(earCup(-1));
+
+  // ---- Sliders (metal arms from cup to band) ----
+  function slider(side){
+    const s=new THREE.Mesh(new THREE.CylinderGeometry(0.13,0.13,1.5,20),matMetal);
+    s.position.set(2.0*side,1.45,0);
+    return s;
+  }
+  hp.add(slider(1)); hp.add(slider(-1));
+
+  // ---- Headband (curved arc using a torus segment) ----
+  const band=new THREE.Mesh(
+    new THREE.TorusGeometry(2.05,0.22,20,60,Math.PI),
+    matShell
+  );
+  band.position.y=1.95; scene && hp.add(band);
+  // padded inner band
+  const bandPad=new THREE.Mesh(
+    new THREE.TorusGeometry(1.86,0.16,16,60,Math.PI),
+    matCushion
+  );
+  bandPad.position.y=1.95; hp.add(bandPad);
+
+  hp.scale.setScalar(0.92);
+  scene.add(hp);
+
+  // ---- Interaction: auto-spin + drag + float ----
+  let autoSpin=0.006, velX=0, velY=0, rotX=-0.12, rotY=-0.5;
+  let dragging=false, lastX=0, lastY=0, idle=0;
+  const reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  function down(e){dragging=true;idle=0;const p=e.touches?e.touches[0]:e;lastX=p.clientX;lastY=p.clientY;}
+  function move(e){
+    if(!dragging)return;
+    const p=e.touches?e.touches[0]:e;
+    velY=(p.clientX-lastX)*0.008;
+    velX=(p.clientY-lastY)*0.008;
+    rotY+=velY; rotX+=velX;
+    rotX=Math.max(-0.9,Math.min(0.9,rotX));
+    lastX=p.clientX;lastY=p.clientY;
+    if(e.cancelable)e.preventDefault();
+  }
+  function up(){dragging=false;}
+  canvas.addEventListener('mousedown',down);
+  window.addEventListener('mousemove',move);
+  window.addEventListener('mouseup',up);
+  canvas.addEventListener('touchstart',down,{passive:true});
+  canvas.addEventListener('touchmove',move,{passive:false});
+  window.addEventListener('touchend',up);
+
+  let t=0;
+  function animate(){
+    requestAnimationFrame(animate);
+    t+=0.016; idle++;
+    if(!dragging){
+      // inertia from last drag
+      rotY+=velY; rotX+=velX;
+      velX*=0.94; velY*=0.94;
+      // resume gentle auto-spin once settled & idle
+      if(idle>40 && !reduce){rotY+=autoSpin;}
+      rotX+=(-0.08-rotX)*0.01; // ease pitch back toward neutral
+    }
+    hp.rotation.y=rotY;
+    hp.rotation.x=rotX;
+    hp.position.y=reduce?0:Math.sin(t*0.9)*0.18; // gentle float
+    renderer.render(scene,camera);
+  }
+  animate();
+  window.addEventListener('resize',size);
+})();
+
+</script>
+</body>
+</html>
+
